@@ -1,2 +1,3 @@
 # Python - Test-driven development
-Doctests first, implementation after.
+
+Doctests and unittests for Python functions.

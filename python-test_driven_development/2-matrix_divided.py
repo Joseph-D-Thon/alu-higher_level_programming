@@ -1,35 +1,47 @@
 #!/usr/bin/python3
 """Module that divides all elements of a matrix.
 
-This module defines a function that returns a new matrix
-with all elements divided by a given number.
+This module defines a function that divides all elements
+of a matrix by a number and returns a new matrix.
 """
 
 def matrix_divided(matrix, div):
-    """Divide all elements of a matrix.
+    """Divide all elements of a matrix by div.
 
     Args:
         matrix: List of lists of integers or floats.
         div: Number to divide by.
 
     Raises:
-        TypeError: If matrix is not a matrix of ints/floats,
-            if rows are not the same size, or if div is not a number.
+        TypeError: If matrix is not a matrix of integers/floats,
+            if rows have different sizes, or if div is not a number.
         ZeroDivisionError: If div is equal to 0.
 
     Returns:
         A new matrix with elements divided by div, rounded to 2 decimals.
     """
-    if (not isinstance(matrix, list) or matrix == [] or
-            not all(isinstance(row, list) for row in matrix) or
-            not all(isinstance(e, (int, float))
-                       for row in matrix for e in row)):
+    if type(matrix) is not list or len(matrix) == 0:
         raise TypeError("matrix must be a matrix (list of lists) "
                         "of integers/floats")
-    if not all(len(row) == len(matrix[0]) for row in matrix):
-        raise TypeError("Each row of the matrix must have the same size")
-    if not isinstance(div, (int, float)):
+    if type(div) not in (int, float):
         raise TypeError("div must be a number")
     if div == 0:
         raise ZeroDivisionError("division by zero")
-    return [[round(e / div, 2) for e in row] for row in matrix]
+    row_len = None
+    new_matrix = []
+    for row in matrix:
+        if type(row) is not list:
+            raise TypeError("matrix must be a matrix (list of lists) "
+                            "of integers/floats")
+        if row_len is None:
+            row_len = len(row)
+        if len(row) != row_len:
+            raise TypeError("Each row of the matrix must have the same size")
+        new_row = []
+        for elem in row:
+            if type(elem) not in (int, float):
+                raise TypeError("matrix must be a matrix (list of lists) "
+                                "of integers/floats")
+            new_row.append(round(elem / div, 2))
+        new_matrix.append(new_row)
+    return new_matrix

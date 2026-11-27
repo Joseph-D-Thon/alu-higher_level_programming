@@ -13,15 +13,25 @@ Test for 0-add_integer.py
 98
 >>> add_integer(100.3, -2.9)
 98
+>>> add_integer(1.4, 2)
+3
+>>> add_integer(1.5, 1.5)
+2
 >>> add_integer(-1, -2)
 -3
 >>> add_integer(0, 0)
 0
->>> add_integer(1.5, 1.5)
-2
+>>> add_integer(0)
+98
+>>> add_integer(-100.3, -2)
+-102
 
 Errors:
 >>> add_integer(4, "School")
+Traceback (most recent call last):
+...
+TypeError: b must be an integer
+>>> add_integer(1, "2")
 Traceback (most recent call last):
 ...
 TypeError: b must be an integer
@@ -41,7 +51,19 @@ TypeError: a must be an integer
 Traceback (most recent call last):
 ...
 TypeError: b must be an integer
+>>> add_integer(True, 1)
+Traceback (most recent call last):
+...
+TypeError: a must be an integer
+>>> add_integer(1, True)
+Traceback (most recent call last):
+...
+TypeError: b must be an integer
 >>> add_integer(float('inf'), 1)
+Traceback (most recent call last):
+...
+OverflowError: cannot convert float infinity to integer
+>>> add_integer(1, float('inf'))
 Traceback (most recent call last):
 ...
 OverflowError: cannot convert float infinity to integer
@@ -49,3 +71,11 @@ OverflowError: cannot convert float infinity to integer
 Traceback (most recent call last):
 ...
 ValueError: cannot convert float NaN to integer
+>>> add_integer()
+Traceback (most recent call last):
+...
+TypeError: add_integer() missing 1 required positional argument: 'a'
+>>> add_integer(1, 2, 3)
+Traceback (most recent call last):
+...
+TypeError: add_integer() takes from 1 to 2 positional arguments but 3 were given

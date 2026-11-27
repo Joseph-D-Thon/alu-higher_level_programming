@@ -14,9 +14,11 @@ def text_indentation(text):
     Raises:
         TypeError: If text is not a string.
     """
-    if not isinstance(text, str):
+    if type(text) is not str:
         raise TypeError("text must be a string")
     i = 0
+    while i < len(text) and text[i] == " ":
+        i += 1
     while i < len(text):
         print(text[i], end="")
         if text[i] in ".?:":

@@ -51,9 +51,13 @@ class TestMaxInteger(unittest.TestCase):
         """Test list of strings."""
         self.assertEqual(max_integer(["a", "b", "c"]), "c")
 
-    def test_mixed_types(self):
-        """Test one string and numbers."""
-        self.assertEqual(max_integer([1, "a"]), 1)
+    def test_string(self):
+        """Test a string as argument."""
+        self.assertEqual(max_integer("abc"), "c")
+
+    def test_tuple(self):
+        """Test a tuple as argument."""
+        self.assertEqual(max_integer((1, 5, 3)), 5)
 
     def test_empty_string(self):
         """Test empty string."""

@@ -11,6 +11,8 @@ My name is Walter White
 My name is Bob 
 >>> say_my_name("", "")
 My name is  
+>>> say_my_name("John")
+My name is John 
 
 Errors:
 >>> say_my_name(12, "White")
@@ -33,3 +35,15 @@ TypeError: last_name must be a string
 Traceback (most recent call last):
 ...
 TypeError: first_name must be a string
+>>> say_my_name(["John"], "Smith")
+Traceback (most recent call last):
+...
+TypeError: first_name must be a string
+>>> say_my_name()
+Traceback (most recent call last):
+...
+TypeError: say_my_name() missing 1 required positional argument: 'first_name'
+>>> say_my_name("A", "B", "C")
+Traceback (most recent call last):
+...
+TypeError: say_my_name() takes from 1 to 2 positional arguments but 3 were given

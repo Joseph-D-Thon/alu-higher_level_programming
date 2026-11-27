@@ -17,7 +17,11 @@ Hello
 Hello.
 <BLANKLINE>
 World
+>>> text_indentation("Hello.   ")
+Hello.
+<BLANKLINE>
 >>> text_indentation("")
+>>> text_indentation("   ")
 >>> text_indentation("...???:::")
 .
 <BLANKLINE>
@@ -36,6 +40,15 @@ World
 :
 <BLANKLINE>
 :
+<BLANKLINE>
+>>> text_indentation("Hello?World")
+Hello?
+<BLANKLINE>
+World
+>>> text_indentation("Hello:World")
+Hello:
+<BLANKLINE>
+World
 
 Errors:
 >>> text_indentation(123)
@@ -50,3 +63,11 @@ TypeError: text must be a string
 Traceback (most recent call last):
 ...
 TypeError: text must be a string
+>>> text_indentation()
+Traceback (most recent call last):
+...
+TypeError: text_indentation() missing 1 required positional argument: 'text'
+>>> text_indentation("Hi", "Bye")
+Traceback (most recent call last):
+...
+TypeError: text_indentation() takes 1 positional argument but 2 were given
