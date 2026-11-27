@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Generate Pascal triangle."""
 
+
 def pascal_triangle(n):
     """Return Pascal triangle of n as list of lists.
 

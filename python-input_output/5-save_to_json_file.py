@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 """Write an object to a file using JSON."""
 
+
 import json
+
 
 def save_to_json_file(my_obj, filename):
     """Write an object to a file in JSON format.

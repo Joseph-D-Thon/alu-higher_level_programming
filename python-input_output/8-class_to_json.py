@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Return dictionary description of an object."""
 
+
 def class_to_json(obj):
     """Return dict description of obj for JSON.
 

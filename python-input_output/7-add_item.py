@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Add all arguments to a list and save it to JSON."""
 
+
 import sys
 
 save_to_json_file = __import__(

@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Append a string to a text file."""
 
+
 def append_write(filename="", text=""):
     """Append text to a file and return chars added.
 

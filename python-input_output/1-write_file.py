@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Write a string to a text file."""
 
+
 def write_file(filename="", text=""):
     """Write text to a file and return chars written.
 

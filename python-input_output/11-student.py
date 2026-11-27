@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Define a Student class with reload from JSON."""
 
+
 class Student:
     """Represent a student with name and age."""
 

@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Read a text file and print its content."""
 
+
 def read_file(filename=""):
     """Read a text file and print it to stdout.
 

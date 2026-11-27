@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 """Convert a JSON string to a Python object."""
 
+
 import json
+
 
 def from_json_string(my_str):
     """Return an object from a JSON string.
