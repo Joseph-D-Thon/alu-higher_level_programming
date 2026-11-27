@@ -1,7 +1,7 @@
 #!/usr/bin/python3
-"""Module that defines an empty Rectangle class."""
+"""Defines an empty Rectangle class."""
 
 
 class Rectangle:
-    """Empty class that defines a rectangle."""
+    """An empty rectangle class."""
     pass
