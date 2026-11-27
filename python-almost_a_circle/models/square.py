@@ -14,9 +14,9 @@ class Square(Rectangle):
 
         Args:
             size: Size of the square.
-            x: Horizontal position.
-            y: Vertical position.
-            id: Identifier of the instance.
+            x: X position of the square.
+            y: Y position of the square.
+            id: Id of the square.
         """
         super().__init__(size, size, x, y, id)
 
@@ -32,7 +32,7 @@ class Square(Rectangle):
         self.height = value
 
     def __str__(self):
-        """Return the string representation of the square."""
+        """Return string representation of the square."""
         return "[Square] ({}) {}/{} - {}".format(
             self.id, self.x, self.y, self.width)
 
@@ -41,18 +41,17 @@ class Square(Rectangle):
 
         Args:
             args: No-keyword arguments in order id, size, x, y.
-            kwargs: Keyword arguments to update attributes.
+            kwargs: Key/value arguments for attributes.
         """
         attrs = ["id", "size", "x", "y"]
         if args:
-            for i, value in enumerate(args):
-                if i < len(attrs):
-                    setattr(self, attrs[i], value)
+            for attr, val in zip(attrs, args):
+                setattr(self, attr, val)
         else:
-            for key, value in kwargs.items():
+            for key, val in kwargs.items():
                 if key in attrs:
-                    setattr(self, key, value)
+                    setattr(self, key, val)
 
     def to_dictionary(self):
-        """Return the dictionary representation of the square."""
+        """Return dictionary representation of the square."""
         return {"id": self.id, "size": self.size, "x": self.x, "y": self.y}

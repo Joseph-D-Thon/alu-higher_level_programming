@@ -2,12 +2,13 @@
 """Module that defines the Base class.
 
 This module defines the base class for all other classes
-in this project, managing id and JSON serialization.
+in this project. It manages the id attribute and JSON
+serialization and deserialization.
 """
 import json
 
 class Base:
-    """Base class that manages id and JSON serialization."""
+    """Base class that manages id and JSON methods."""
 
     __nb_objects = 0
 
@@ -15,7 +16,7 @@ class Base:
         """Initialize a Base instance.
 
         Args:
-            id: Identifier of the instance, if None a new id is assigned.
+            id: Id of the instance. If None, auto-increment.
         """
         if id is not None:
             self.id = id
@@ -25,41 +26,41 @@ class Base:
 
     @staticmethod
     def to_json_string(list_dictionaries):
-        """Return the JSON string representation of list_dictionaries.
+        """Return JSON string of list_dictionaries.
 
         Args:
-            list_dictionaries: List of dictionaries to convert.
+            list_dictionaries: List of dictionaries.
 
         Returns:
-            The JSON string representation, or "[]" if empty or None.
+            JSON string representation, or "[]" if empty/None.
         """
-        if list_dictionaries is None or list_dictionaries == []:
+        if list_dictionaries is None or len(list_dictionaries) == 0:
             return "[]"
         return json.dumps(list_dictionaries)
 
     @classmethod
     def save_to_file(cls, list_objs):
-        """Write the JSON representation of list_objs to a file.
+        """Write JSON string of list_objs to a file.
 
         Args:
-            list_objs: List of instances to save.
+            list_objs: List of instances inheriting from Base.
         """
-        filename = cls.__name__ + ".json"
-        if list_objs is None:
-            list_objs = []
-        dicts = [obj.to_dictionary() for obj in list_objs]
+        filename = "{}.json".format(cls.__name__)
+        dicts = []
+        if list_objs is not None:
+            dicts = [obj.to_dictionary() for obj in list_objs]
         with open(filename, "w", encoding="utf-8") as f:
             f.write(cls.to_json_string(dicts))
 
     @staticmethod
     def from_json_string(json_string):
-        """Return the list represented by a JSON string.
+        """Return list from JSON string.
 
         Args:
             json_string: String representing a list of dictionaries.
 
         Returns:
-            The list represented, or [] if None or empty.
+            List represented by json_string, or [] if empty/None.
         """
         if json_string is None or json_string == "":
             return []
@@ -67,31 +68,29 @@ class Base:
 
     @classmethod
     def create(cls, **dictionary):
-        """Return an instance with all attributes already set.
+        """Return instance with attributes already set.
 
         Args:
-            dictionary: Dictionary of attributes to set.
+            dictionary: Dictionary of attributes.
 
         Returns:
-            A new instance with attributes from dictionary.
+            Instance with attributes from dictionary.
         """
         if cls.__name__ == "Rectangle":
             dummy = cls(1, 1)
-        elif cls.__name__ == "Square":
-            dummy = cls(1)
         else:
-            dummy = cls()
+            dummy = cls(1)
         dummy.update(**dictionary)
         return dummy
 
     @classmethod
     def load_from_file(cls):
-        """Return a list of instances from a JSON file.
+        """Return list of instances from a JSON file.
 
         Returns:
-            A list of instances, or [] if the file does not exist.
+            List of instances, or [] if file does not exist.
         """
-        filename = cls.__name__ + ".json"
+        filename = "{}.json".format(cls.__name__)
         try:
             with open(filename, "r", encoding="utf-8") as f:
                 list_dicts = cls.from_json_string(f.read())

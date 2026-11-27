@@ -1,2 +1,3 @@
-# Python - Almost a Circle
-Base, Rectangle and Square with JSON serialization.
+# Python - Almost a circle
+
+Base, Rectangle and Square classes with JSON serialization and unittests.
