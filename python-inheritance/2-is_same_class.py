@@ -1,17 +1,10 @@
 #!/usr/bin/python3
-"""This module provides a function that checks if an object is exactly an instance of a specified class."""
+"""Check if an object is exactly an instance of a class."""
 
 def is_same_class(obj, a_class):
-    """Return True if the given object is exactly an instance of the specified class, and False otherwise.
+    """Return True if obj is exactly an instance of a_class.
 
-    This function does not return True for inherited classes, it only returns True when the type
-    of the object is exactly the same as the given class.
-
-    Args:
-        obj: The object to check.
-        a_class: The class to compare the object type against.
-
-    Returns:
-        True if the object is exactly an instance of the class, otherwise False.
+    This returns False for inherited classes. It only
+    returns True when the type of obj is exactly a_class.
     """
     return type(obj) is a_class

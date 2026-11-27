@@ -1,16 +1,11 @@
 #!/usr/bin/python3
-"""This module provides a function that returns the list of all available attributes and methods of any given object in Python."""
+"""Return the list of attributes and methods of an object."""
 
 def lookup(obj):
-    """Return a list containing all the available attributes and methods of the given object.
+    """Return a list of attributes and methods of obj.
 
-    This function uses the built-in dir function to list every attribute and method
-    that can be accessed from the object, including inherited ones.
-
-    Args:
-        obj: The object for which the attributes and methods must be listed.
-
-    Returns:
-        A list object containing the names of all attributes and methods.
+    This uses dir to list every attribute and method
+    that can be accessed from the object, including
+    inherited ones.
     """
     return dir(obj)

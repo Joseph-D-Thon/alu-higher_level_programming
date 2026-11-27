@@ -1,13 +1,13 @@
 #!/usr/bin/python3
-"""This module defines a BaseGeometry class with an area method that must be implemented by subclasses."""
+"""Define BaseGeometry with an area method to override."""
 
 class BaseGeometry:
-    """This BaseGeometry class defines the common behavior for geometric shapes, including an area method to be overridden."""
+    """Represent the base class for geometric shapes."""
 
     def area(self):
-        """Raise an Exception because the area method is not implemented in this base class.
+        """Raise an Exception because area is not implemented.
 
-        Subclasses must override this method and provide their own implementation
-        to calculate the area of the specific geometric shape.
+        Subclasses must override this method and give
+        their own implementation for their own shape.
         """
         raise Exception("area() is not implemented")
