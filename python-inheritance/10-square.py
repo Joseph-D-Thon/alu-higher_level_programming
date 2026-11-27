@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 """Define Square inheriting from Rectangle."""
+
+
 Rectangle = __import__('9-rectangle').Rectangle
 
 class Square(Rectangle):

@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Define MyList, a list subclass with sorted print."""
 
+
 class MyList(list):
     """Represent a list with extra sorted print behavior."""
 

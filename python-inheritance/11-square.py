@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 """Define Square with its own string representation."""
+
+
 Rectangle = __import__('9-rectangle').Rectangle
 
 class Square(Rectangle):

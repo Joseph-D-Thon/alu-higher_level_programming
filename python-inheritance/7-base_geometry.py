@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Define BaseGeometry with area and integer validation."""
 
+
 class BaseGeometry:
     """Represent the base class for geometric shapes."""
 

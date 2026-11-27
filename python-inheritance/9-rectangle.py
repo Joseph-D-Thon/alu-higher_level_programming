@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 """Define Rectangle with area and string representation."""
+
+
 BaseGeometry = __import__('7-base_geometry').BaseGeometry
 
 class Rectangle(BaseGeometry):

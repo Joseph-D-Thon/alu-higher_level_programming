@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Define BaseGeometry with an area method to override."""
 
+
 class BaseGeometry:
     """Represent the base class for geometric shapes."""
 
